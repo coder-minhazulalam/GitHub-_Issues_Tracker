@@ -1,0 +1,73 @@
+<!doctype html>
+<html data-theme=light>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tailwind+daisyUi -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Fav icon -->
+    <link rel="shortcut icon" href="./assets/github-logo.png" type="image/x-icon">
+    <!-- Title -->
+    <title>GitHub | Login</title>
+    <!-- Style -->
+    <style>
+        *{
+            font-family: "Geist", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="mt-4 mb-4 min-h-screen max-w-md mx-auto bg-[#F4F5F7] ">
+    <div class="pt-5 w-[50%] mx-auto text-center flex flex-col items-center">
+        <img src="./assets/github-logo.png" alt="" srcset="">
+        <h1 class="font-bold text-[20px]">GitHub Issues Tracker</h1>
+        <p class="text-[12px]">Sign in to manage your issues</p>
+    </div>
+
+    <div class="mt-2">
+        <fieldset class="fieldset  mx-auto   p-4
+        bg-[#FFF] border-base-300  w-10/12 space-y-3  ">
+            <label class="label text-black ">Username</label>
+            <input id="userInput" type="text" class="input bg-[#F4F5F7]" maxlength="11" minlength="11"
+                placeholder="Enter Your Username" />
+
+            <label class="label text-black ">Password</label>
+            <input id="pin-input" type="password" class="input bg-[#F4F5F7] " maxlength="4" minlength="4"
+                placeholder="Enter Password" />
+            <button id="login-btn" class="btn btn-primary  mt-4">Sign in</button>
+        </fieldset>
+    </div>
+
+    <div class="flex flex-row justify-between items-center px-10 ">
+        <div class="w-[40%] h-[1px] bg-gray-400 "></div>
+        <p>OR</p>
+        <div class="w-[40%] h-[1px] bg-gray-400 "></div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <p class="text-[#64748B]">Demo Credentials:</p>
+        <br>
+        <p><span class="font-bold">Username:</span> admin</p>
+        <p><span class="font-bold">Password:</span> admin123</p>
+    </div>
+
+
+    <!-- JS file -->
+    <script src="./login.js"></script>
+</body>
+
+</html>
