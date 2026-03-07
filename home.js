@@ -17,13 +17,25 @@ const ActiveRemove = (e) =>
 }
 
 
+//Spiner on / off
+
+const showSpinner = () => 
+{
+    document.getElementById("spinner").classList.remove("hidden")
+}
+
+const  removeSpinner = () =>
+{
+        document.getElementById("spinner").classList.add("hidden")
+
+}
 
 
 
-//ALL
+//ALL _ LABELS
 const getArr = (arr) =>
 {
-    const synonym = arr.map(i => `<span class="btn btn-soft">${i}</span>`)
+    const synonym = arr.map(i => `<span class="btn btn-soft bg-orange-400/15">${i}</span>`)
     return synonym.join(" ")
 }
 
@@ -62,9 +74,15 @@ const getArr = (arr) =>
                  btn.innerText = "All"
                  btn.addEventListener("click" , (e) =>   // click handling
                 {
-                    displayIssueAll(all) ;
-                    allIssuesCard(all); 
                     ActiveRemove(e); // event pathacchi 
+                    showSpinner()
+                setTimeout(()=>
+                        {
+                            displayIssueAll(all) ;
+                            allIssuesCard(all);
+                            removeSpinner();
+                        }, 300)
+
                     
                 })
                  
@@ -181,10 +199,18 @@ const open = (status) => {
                 btn.innerText = "Open";
 
             btn.addEventListener("click", (e) => {
-                displayIssueOpen(status);
-                allIssuesCard(status);
-                ActiveRemove(e);
-            });
+
+                    ActiveRemove(e);
+
+                    showSpinner();
+
+                    setTimeout(() => {
+                        displayIssueOpen(status);
+                        allIssuesCard(status);
+                        removeSpinner();
+                    },300);
+
+                });
                 parentToggle.appendChild(btn)
         }
 
@@ -234,12 +260,19 @@ const closed = (status) => {
                  btn.classList.add("btn", "btn-soft")
                  btn.innerText = "Closed"
 
-                 btn.addEventListener("click" , (e)=>
-                {
-                          displayIssueClosed(status);
-                        allIssuesCard(status);
+               btn.addEventListener("click", (e) => {
+
                         ActiveRemove(e);
-                })
+
+                        showSpinner();
+
+                        setTimeout(() => {
+                            displayIssueClosed(status);
+                            allIssuesCard(status);
+                            removeSpinner();
+                        },300);
+
+                    });
 
                 parentToggle.appendChild(btn)
 
