@@ -1,36 +1,147 @@
          console.log("Home page Loading...");
 
 
-// const activeRmvBtn = (e) => {
-//   const buttons = document.querySelectorAll("#ToggleBtn button");
-
-//   buttons.forEach((btn) => {
-//     btn.classList.remove("btn-primary");
-//     btn.classList.add("btn-soft", "text-black");
-//   });
-
-//   e.currentTarget.classList.remove("btn-soft");
-//   e.currentTarget.classList.add("btn-primary");
-// };
-
-        // activeRmvBtn()
-
-        //  document.getElementById("allBtn").addEventListener(("click") , () =>
-        // {
-             
-        // })
+//ALL
+const getArr = (arr) =>
+{
+    const synonym = arr.map(i => `<span class="btn btn-soft">${i}</span>`)
+    return synonym.join(" ")
+}
 
 
         const all_Issues = () =>
         {
             fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
             .then((res) => res.json())
-            .then((allIssue) => console.log(allIssue.data))
+            .then((allIssue) => 
+            {
+                const data = allIssue.data;
+                displayAll(data);
+
+
+
+                const openIssues = data.filter(i => i.status === "open");
+                const closedIssues = data.filter(i => i.status === "closed");
+
+                open(openIssues);
+                closed(closedIssues);
+
+            })
+ 
         }
 
-        // const displayAll = (all) =>
-        // {
-        //     const parentTog
-        // }
+        const displayAll = (all) =>
+        {
+            const parentToggle =  document.getElementById("ToggleBtn");
+            parentToggle.innerHTML = ""
+            // by default show korbe
+                    displayIssueAll(all) ;
+                    allIssuesCard(all); 
+            
+                 const btn = document.createElement("button");
+                 btn.classList.add("btn", "btn-primary")
+                 btn.innerText = "All"
+                 btn.addEventListener("click" , (e) =>   // click handling
+                {
+                    displayIssueAll(all) ;
+                    allIssuesCard(all); 
+                    ActiveRemove(e); // event pathacchi 
+                    
+                })
+                 
+                parentToggle.appendChild(btn)
 
-        all_Issues()
+        }
+
+
+        const displayIssueAll = (all) =>
+        {
+            const parentToggle =  document.getElementById("disPlayIssue");
+            parentToggle.innerHTML =
+                 `
+                <div class="flex flex-row justify-start items-center space-x-2">
+                    <div class="bg-gray-200 rounded-[50%] p-2">
+                        <img src="./assets/Aperture.png" alt="" srcset="">
+                    </div>
+                    <div>
+                        <h1 class="font-bold">${all.length} Issues</h1>
+                        <p>Track and manage your project issues</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-2">
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2.svg" alt="" class="h-2 w-2">
+                    <h3>Open</h3></div>
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2 (1).svg" alt="" class="h-2 w-2">
+                    <h3>Closed</h3></div>
+                </div>
+                 `
+
+        }
+
+
+        const allIssuesCard = (all) => {
+  const card = document.getElementById("allCard");
+  card.innerHTML = "";
+
+  all.forEach((items) => {
+
+    const div = document.createElement("div");
+
+    //  Priority Button 
+    let priorityBtn = "";
+
+    if (items.priority.toLowerCase() === "high") {
+      priorityBtn = `<button class="btn btn-soft bg-[#FEECEC] text-[#EF4444] rounded-2xl px-5">HIGH</button>`;
+    } 
+    else if (items.priority.toLowerCase() === "medium") {
+      priorityBtn = `<button class="btn btn-soft bg-[#FEF3C7] text-[#F59E0B] rounded-2xl px-5">MEDIUM</button>`;
+    } 
+    else if (items.priority.toLowerCase() === "low") {
+      priorityBtn = `<button class="btn btn-soft bg-[#E5E7EB] text-[#6B7280] rounded-2xl px-5">LOW</button>`;
+    }
+
+    //  Status dhorbo 
+    let borderColor = "";
+    let statusIcon = "";
+
+    if (items.status === "open") {
+      borderColor = "border-green-700";
+      statusIcon = "./assets/Open-Status.png";
+    } 
+    else if (items.status === "closed") {
+      borderColor = "border-purple-700";
+      statusIcon = "./assets/Closed- Status .png";
+    }
+
+    // Card e add korbo 
+    div.innerHTML = `
+      <div class="border-t-4 bg-base-100 border-solid ${borderColor} rounded-xl shadow-xl space-y-5 p-4">
+
+        <div class="flex justify-between items-center">
+          <img src="${statusIcon}" class="h-5 w-5" />
+          ${priorityBtn}
+        </div>
+
+        <h1 class="text-lg font-semibold">${items.title}</h1>
+
+        <p class="text-gray-500">${items.description}</p>
+
+        <div class="flex space-x-4">
+          ${getArr(items.labels)}
+        </div>
+
+        <div class="text-sm text-gray-400 space-y-1">
+          <p>#1 by ${items.author}</p>
+          <p>${new Date(items.createdAt).toLocaleDateString()}</p>
+        </div>
+
+      </div>
+    `;
+
+    card.appendChild(div);
+  });
+};
+    all_Issues()
+
+

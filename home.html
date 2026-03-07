@@ -31,7 +31,7 @@
     </style>
 </head>
 
-<body>
+<body class="bg-gray-200">
 
     <!-- Navbar -->
     <div class="navbar bg-base-100 flex justify-between shadow-sm px-15">
@@ -49,37 +49,29 @@
 
     <!--  -->
 
-    <main class="mt-2 w-10/12 min-h-screen mx-auto border border-solid border-green-500 ">
+    <main class=" w-10/12 min-h-screen bg-gray-2 mx-auto border border-solid border-green-500 ">
 
 
-            <section id="ToggleBtn" class="bg-base-100 rounded-xl border border-solid border-red-500 p-5">
+            <section id="ToggleBtn" class="mt-2 bg-base-100 rounded-xl border border-solid border-red-500 p-5 space-x-3">
 
-              <button onclick="activeRmvBtn(event)" class="btn btn-primary">All</button>
+              <!-- <button onclick="activeRmvBtn(event)" class="btn btn-primary">All</button>
 
                 <button onclick="activeRmvBtn(event)" class="btn btn-soft text-black">Open</button>
-                <button onclick="activeRmvBtn(event)" class="btn btn-soft text-black">Closed</button> 
+                <button onclick="activeRmvBtn(event)" class="btn btn-soft text-black">Closed</button>  -->
+
+            </section>
+
+            <!--  -->
+
+
+            <section id="disPlayIssue" class="mt-2 bg-base-100 border border-solid border-red-500 p-5 flex flex-row justify-between">
 
             </section>
 
 
-            <section id="disPlayIssue" class="mt-10 border border-solid border-red-500 p-5 flex flex-row justify-between">
-                <div class="flex flex-row justify-start items-center space-x-2">
-                    <div class="bg-gray-200 rounded-[50%] p-2">
-                        <img src="./assets/Aperture.png" alt="" srcset="">
-                    </div>
-                    <div>
-                        <h1 class="font-bold">50 Issues</h1>
-                        <p>Track and manage your project issues</p>
-                    </div>
-                </div>
+            <!-- card -->
 
-
-                <div class="flex space-x-2">
-                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2.svg" alt="" class="h-2 w-2">
-                    <h3>Open</h3></div>
-                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2 (1).svg" alt="" class="h-2 w-2">
-                    <h3>Closed</h3></div>
-                </div>
+            <section id="allCard" class="mt-[50px]  grid grid-cols-3 gap-x-3 gap-y-2">
             </section>
 
 
