@@ -25,7 +25,7 @@
     <title>GitHub | Home</title>
     <!-- Style -->
     <style>
-        *{
+        * {
             font-family: "Geist", sans-serif;
         }
     </style>
@@ -33,7 +33,30 @@
 
 <body>
 
-    <h1>Home</h1>
+    <!-- Navbar -->
+    <div class="navbar bg-base-100 flex justify-between shadow-sm px-15">
+        <div class="flex  space-x-3 rtl:space-x-reverse">
+            <img src="./assets/github-logo.png" class="h-7" alt="Flowbite Logo" />
+            <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GitHub Issues Tracker</span>
+        </div>
+        <div class="flex gap-2">
+            <input id="searchIssue" type="text" placeholder="Search issues..." class="input input-bordered w-24 md:w-auto" />
+            <button id="searchBtn" class="btn btn-primary">+NewIssue</button>
+        </div>
+    </div>
+   
+
+    <!--  -->
+
+    <main class="w-11/12 min-h-screen">
+
+        
+
+    </main>
+
+    
+
+
 
 
     <script src="./home.js"></script>
