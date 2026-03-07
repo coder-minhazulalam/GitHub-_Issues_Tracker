@@ -1,5 +1,24 @@
          console.log("Home page Loading...");
 
+//rmv & active btn
+const ActiveRemove = (e) =>
+{
+    console.log(e)
+    const buttons = document.querySelectorAll("#ToggleBtn button");
+
+    buttons.forEach((btn) =>
+    {
+        btn.classList.remove("btn-primary" , "bg-blue-500", "text-[#FFF]");
+        btn.classList.add("btn-soft");
+    });
+
+    e.currentTarget.classList.remove("btn-soft");
+    e.currentTarget.classList.add("bg-blue-500" , "text-[#FFF]");
+}
+
+
+
+
 
 //ALL
 const getArr = (arr) =>
@@ -145,3 +164,115 @@ const getArr = (arr) =>
     all_Issues()
 
 
+//OPEN ...............................................................................................................
+  
+const open = (status) => {
+    displayOpen(status);
+
+
+};
+
+        const displayOpen = (status) =>
+        {
+            const parentToggle =  document.getElementById("ToggleBtn");
+
+                 const btn = document.createElement("button");
+                 btn.classList.add("btn", "btn-soft")
+                btn.innerText = "Open";
+
+            btn.addEventListener("click", (e) => {
+                displayIssueOpen(status);
+                allIssuesCard(status);
+                ActiveRemove(e);
+            });
+                parentToggle.appendChild(btn)
+        }
+
+
+        
+        const displayIssueOpen = (all) =>
+        {
+            const parentToggle =  document.getElementById("disPlayIssue");
+            parentToggle.innerHTML =
+                 `
+                <div class="flex flex-row justify-start items-center space-x-2">
+                    <div class="bg-gray-200 rounded-[50%] p-2">
+                        <img src="./assets/Aperture.png" alt="" srcset="">
+                    </div>
+                    <div>
+                        <h1 class="font-bold">${all.length} Issues</h1>
+                        <p>Track and manage your project issues</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-2">
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2.svg" alt="" class="h-2 w-2">
+                    <h3>Open</h3></div>
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2 (1).svg" alt="" class="h-2 w-2">
+                    <h3>Closed</h3></div>
+                </div>
+                 `
+            
+
+        }
+
+        
+// CLOSED.................................................................................................
+
+const closed = (status) => {
+
+    displayClosed(status);
+
+};
+
+
+        const displayClosed = (status) =>
+        {
+            const parentToggle =  document.getElementById("ToggleBtn");
+
+                 const btn = document.createElement("button");
+                 btn.classList.add("btn", "btn-soft")
+                 btn.innerText = "Closed"
+
+                 btn.addEventListener("click" , (e)=>
+                {
+                          displayIssueClosed(status);
+                        allIssuesCard(status);
+                        ActiveRemove(e);
+                })
+
+                parentToggle.appendChild(btn)
+
+        }
+
+        const displayIssueClosed = (all) =>
+        {
+            const parentToggle =  document.getElementById("disPlayIssue");
+            parentToggle.innerHTML =
+                 `
+                <div class="flex flex-row justify-start items-center space-x-2">
+                    <div class="bg-gray-200 rounded-[50%] p-2">
+                        <img src="./assets/Aperture.png" alt="" srcset="">
+                    </div>
+                    <div>
+                        <h1 class="font-bold">${all.length} Issues</h1>
+                        <p>Track and manage your project issues</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-2">
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2.svg" alt="" class="h-2 w-2">
+                    <h3>Open</h3></div>
+                    <div class="flex flex-row space-x-2 items-center"><img src="./assets/Ellipse 2 (1).svg" alt="" class="h-2 w-2">
+                    <h3>Closed</h3></div>
+                </div>
+                 `
+            
+
+        }
+
+
+
+
+
+    
