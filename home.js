@@ -1,4 +1,30 @@
-         console.log("Home page Loading...");
+ console.log("Home page Loading...");
+// show Modal
+
+ const showModalData = (items) =>
+ {
+    const modal = document.getElementById("modalCard"); // return object
+    modal.showModal();
+
+
+    document.getElementById("modalTitle").innerText = items.title;
+document.getElementById("modalStatus").innerText = items.status;
+document.getElementById("modalAuthor").innerText =`Opened by ${ items.author}`;
+document.getElementById("modalUpdated").innerText =
+    new Date(items.updatedAt).toLocaleDateString();
+document.getElementById("modalLabels").innerHTML = getArr(items.labels);
+document.getElementById("modalDescription").innerText = items.description;
+document.getElementById("modalAuthor_extra").innerText = items.author;
+document.getElementById("modalPriority").innerText = items.priority;
+
+ }
+
+
+
+
+
+
+
 
 //rmv & active btn
 const ActiveRemove = (e) =>
@@ -117,9 +143,10 @@ const getArr = (arr) =>
         }
 
 
-        const allIssuesCard = (all) => {
+const allIssuesCard = (all) => {
   const card = document.getElementById("allCard");
   card.innerHTML = "";
+
 
   all.forEach((items) => {
 
@@ -169,13 +196,20 @@ const getArr = (arr) =>
         </div>
 
         <div class="text-sm text-gray-400 space-y-1">
-          <p>#1 by ${items.author}</p>
+          <p>#${items.id} by ${items.author}</p>
           <p>${new Date(items.createdAt).toLocaleDateString()}</p>
         </div>
 
       </div>
     `;
+  
+    //Modal card handling
+    div.addEventListener("click" , ()=> // catch whole div , when click => Modal triggers
+    {
+        showModalData(items)
+    })
 
+    //div parent e append korbo
     card.appendChild(div);
   });
 };
