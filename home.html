@@ -34,13 +34,13 @@
 <body class="bg-gray-200">
 
     <!-- Navbar -->
-    <div class="sticky top-0  navbar bg-base-100 flex justify-between shadow-sm px-15 rounded-sm shadow-lg">
+    <div class="sticky top-0  flex flex-col space-y-2 md:flex-row navbar bg-base-100  md:justify-between px-4 md:px-16 rounded-sm shadow-lg">
         <div class="flex  space-x-3 rtl:space-x-reverse">
             <img src="./assets/github-logo.png" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GitHub Issues Tracker</span>
         </div>
         <!-- S E A R C H -->
-        <div class="flex gap-2">
+        <div class="flex  gap-2">
             <input id="searchIssue" type="text" placeholder="Search issues..."
                 class="input input-bordered w-24 md:w-auto" />
             <button id="searchBtn" class="btn btn-primary">+NewIssue</button>
@@ -53,11 +53,11 @@
     <main class=" w-10/12 min-h-screen bg-gray-2 mx-auto ">
 
         <!-- Toggle Button -->
-        <section id="ToggleBtn" class=" mt-2 bg-base-100 rounded-xl p-5 space-x-3">
+        <section id="ToggleBtn" class=" mt-2 bg-base-100 flex justify-center md:justify-start rounded-xl p-5 space-x-3">
         </section>
 
         <!-- Display Count Issues  -->
-        <section id="disPlayIssue" class="mt-2 bg-base-100  p-5 flex flex-row justify-between">
+        <section id="disPlayIssue" class="mt-2 bg-base-100  p-5 flex flex-col space-y-3 items-center md:flex-row justify-between">
 
         </section>
 
@@ -78,8 +78,8 @@
     <!-- Modal -->
 
     <!-- Open the modal using ID.showModal() method -->
-    <dialog id="modalCard" class="modal modal-bottom sm:modal-middle">
-        <div class="modal-box space-y-5 space-x-5 p-10" >
+    <dialog id="modalCard" class="modal modal-bottom md:modal-middle ">
+        <div class="modal-box space-y-5 p-5 md:p-8 lg:p-10 ml-3 md:m-0" >
             <h1 id="modalTitle" class="font-bold  text-[20px]"></h1>
             <div class="flex flex-row  items-center space-x-3 ">
                 <h1 id="modalStatus"  class="bg-green-500 rounded-md px-3"></h1>

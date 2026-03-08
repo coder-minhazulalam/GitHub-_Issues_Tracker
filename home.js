@@ -1,6 +1,6 @@
 console.log("Home page Loading...");
 
-
+// S E A R C H 
 document.getElementById("searchBtn").addEventListener("click" , ()=>
 {
 
@@ -40,19 +40,7 @@ document.getElementById("searchBtn").addEventListener("click" , ()=>
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-// show Modal
+// S H O W __ M O D A L
 
 const showModalData = (items) => {
   const modal = document.getElementById("modalCard"); // return object
@@ -68,7 +56,9 @@ const showModalData = (items) => {
   document.getElementById("modalPriority").innerText = items.priority;
 };
 
-//rmv & active btn
+
+
+// A C T I V E / R E M O V E --- B U T T O N
 const ActiveRemove = (e) => {
   console.log(e);
   const buttons = document.querySelectorAll("#ToggleBtn button");
@@ -82,7 +72,9 @@ const ActiveRemove = (e) => {
   e.currentTarget.classList.add("bg-blue-500", "text-[#FFF]");
 };
 
-//Spiner on / off
+
+
+// S P I N N E R --- SHOW / REMOVE
 
 const showSpinner = () => {
   document.getElementById("spinner").classList.remove("hidden");
@@ -92,6 +84,13 @@ const removeSpinner = () => {
   document.getElementById("spinner").classList.add("hidden");
 };
 
+
+
+
+
+
+
+
 //ALL _ LABELS
 const getArr = (arr) => {
   const synonym = arr.map(
@@ -99,6 +98,9 @@ const getArr = (arr) => {
   );
   return synonym.join(" ");
 };
+
+
+// A L L 
 
 const all_Issues = () => {
   fetch("https://phi-lab-server.vercel.app/api/v1/lab/issues")
@@ -125,14 +127,13 @@ const displayAll = (all) => {
   const btn = document.createElement("button");
   btn.classList.add("btn", "btn-primary");
   btn.innerText = "All";
-  btn.addEventListener(
-    "click",
-    (
-      e, // click handling
-    ) => {
-      ActiveRemove(e); // event pathacchi
+
+  btn.addEventListener("click",(e) => { // click handling
+  
+    ActiveRemove(e); // event pathacchi
       showSpinner();
-      setTimeout(() => {
+
+    setTimeout(() => {
         displayIssueAll(all);
         allIssuesCard(all);
         removeSpinner();
@@ -165,6 +166,8 @@ const displayIssueAll = (all) => {
                  `;
 };
 
+
+// A L L - C A R D
 const allIssuesCard = (all) => {
   const card = document.getElementById("allCard");
   card.innerHTML = "";
@@ -212,6 +215,8 @@ const allIssuesCard = (all) => {
           ${getArr(items.labels)}
         </div>
 
+        <div class="bg-gray-200 h-[2px] "></div>
+
         <div class="text-sm text-gray-400 space-y-1">
           <p>#${items.id} by ${items.author}</p>
           <p>${new Date(items.createdAt).toLocaleDateString()}</p>
@@ -232,6 +237,8 @@ const allIssuesCard = (all) => {
     card.appendChild(div);
   });
 };
+
+
 all_Issues();
 
 //OPEN ...............................................................................................................
