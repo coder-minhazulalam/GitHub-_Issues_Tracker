@@ -39,6 +39,7 @@
             <img src="./assets/github-logo.png" class="h-7" alt="Flowbite Logo" />
             <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GitHub Issues Tracker</span>
         </div>
+        <!-- S E A R C H -->
         <div class="flex gap-2">
             <input id="searchIssue" type="text" placeholder="Search issues..."
                 class="input input-bordered w-24 md:w-auto" />
@@ -51,19 +52,11 @@
 
     <main class=" w-10/12 min-h-screen bg-gray-2 mx-auto ">
 
-
+        <!-- Toggle Button -->
         <section id="ToggleBtn" class=" mt-2 bg-base-100 rounded-xl p-5 space-x-3">
-
-            <!-- <button onclick="activeRmvBtn(event)" class="btn btn-primary">All</button>
-
-                <button onclick="activeRmvBtn(event)" class="btn btn-soft text-black">Open</button>
-                <button onclick="activeRmvBtn(event)" class="btn btn-soft text-black">Closed</button>  -->
-
         </section>
 
-        <!--  -->
-
-
+        <!-- Display Count Issues  -->
         <section id="disPlayIssue" class="mt-2 bg-base-100  p-5 flex flex-row justify-between">
 
         </section>
@@ -76,8 +69,7 @@
 
 
         <!-- card -->
-
-        <section id="allCard" class="mt-[50px] pb-[50px]  grid grid-cols-3 grid-rows-10 gap-2 ">
+        <section id="allCard" class="mt-[50px]  pb-[50px]  grid grid-cols-1 md:grid-cols-3   gap-4 ">
         </section>
 
 
@@ -87,8 +79,8 @@
 
     <!-- Open the modal using ID.showModal() method -->
     <dialog id="modalCard" class="modal modal-bottom sm:modal-middle">
-        <div class="modal-box space-y-3 p-10" >
-            <h1 id="modalTitle"></h1>
+        <div class="modal-box space-y-5 space-x-5 p-10" >
+            <h1 id="modalTitle" class="font-bold  text-[20px]"></h1>
             <div class="flex flex-row  items-center space-x-3 ">
                 <h1 id="modalStatus"  class="bg-green-500 rounded-md px-3"></h1>
                 <svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none">
@@ -124,7 +116,7 @@
             <div class="modal-action">
                 <form method="dialog">
                     <!-- if there is a button in form, it will close the modal -->
-                    <button class="btn btn-primary">Close</button>
+                    <button class="btn btn-primary ">Close</button>
                 </form>
             </div>
         </div>
